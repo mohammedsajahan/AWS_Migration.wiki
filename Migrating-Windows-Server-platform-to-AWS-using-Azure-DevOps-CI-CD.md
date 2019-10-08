@@ -36,6 +36,8 @@ Please add the parameters accordingly in the below scripts.
 
 **#Add to AZ deployment grp**
 
+Passing the unattended parameter here to install the agent without any input needed.
+
 > `<`Copy Paste your Azure DevOps Target Group poweshell script`>` --unattended --auth PAT --token <Your_PAT_Token>; Remove-Item $agentZip;
 
 **#Setting DNS IP**
@@ -55,10 +57,10 @@ Initializing the Release by calling the AZ Rest API using the definition ID. Cur
 
 Start-Sleep 10
  
-$b='{"definitionId": `YOUR_Definition_ID`,"description": "Creating Sample release","artifacts": [{"alias": "Project_Aliases","instanceReference": {"id": "6","name": null}}],"isDraft": false,"reason": "testing","manualEnvironments": null}'
-$user="YOUR_USERNAME"
-$token="YOUR_TOKEN"
+$b='{"definitionId": `YOUR_Definition_ID`,"description": "Creating Sample release","artifacts": [{"alias": "`Project_Aliases`","instanceReference": {"id": "`6`","name": null}}],"isDraft": false,"reason": "testing","manualEnvironments": null}'
+$user="`YOUR_USERNAME`"
+$token="`YOUR_TOKEN`"
 $base64AuthInfo = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("${user}:${token}"))
  
-$Uri = "https://vsrm.dev.azure.com/<ORGANISATION_NAME>/<PROJECT_NAME>/_apis/release/releases?api-version=5.01"
+$Uri = "https://vsrm.dev.azure.com/`<ORGANISATION_NAME>/<PROJECT_NAME>`/_apis/release/releases?api-version=5.01"
 $buildresponse = Invoke-RestMethod -Method Post -UseDefaultCredentials -ContentType application/json -Uri $Uri -Body $b -Headers @{Authorization=("Basic {0}" -f $base64AuthInfo)}
