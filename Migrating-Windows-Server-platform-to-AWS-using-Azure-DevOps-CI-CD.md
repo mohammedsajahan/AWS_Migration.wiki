@@ -10,10 +10,20 @@ I have planned to have the Infrastructure as follows:
 * Front End - 2
 * Backend - 2
 
-**RDS - MySQL **
+**RDS - MySQL**
 * Multi-AZ Instances
 
 **ELB**
 * ELB - 2
 
 # Implementation:
+
+Our platform developed based on .Net, we need to use Directory Services and Windows Instances for the migration. The .Net codes for application & services are integrated with Azure DevOps for CI/CD implementation.
+
+## Challenges:
+
+We need to add every single server be created during Auto-Scaling to Active Directory as well as in Azure DevOps Target groups, so that we can initialize the application/service deployment.
+
+## Solution:
+
+To overcome this, we created a PowerShell script and added to USERDATA section in Auto scale launch configuration.
