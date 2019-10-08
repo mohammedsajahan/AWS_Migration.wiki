@@ -1,5 +1,5 @@
 # Scope:
-The Project scope is to migrate our platform which is based on .Net from Rackspace Cloud to AWS Infrastructure to avail the freedom of Auto-Scaling the infrastructure based on the Business needs.
+The Project scope is to migrate our platform which is based on .Net from Rackspace Cloud to AWS Infrastructure to avail the freedom of Auto-Scaling the infrastructure based on the user traffic.
 
 # Planning:
 
@@ -64,3 +64,17 @@ $base64AuthInfo = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("${u
  
 $Uri = "https://vsrm.dev.azure.com/<`ORGANISATION_NAME`>/<`PROJECT_NAME`>/_apis/release/releases?api-version=5.01"
 $buildresponse = Invoke-RestMethod -Method Post -UseDefaultCredentials -ContentType application/json -Uri $Uri -Body $b -Headers @{Authorization=("Basic {0}" -f $base64AuthInfo)}
+
+**#Adding the server to AD**
+
+#Pass Domain Creds
+$username = "admin"
+$password = "_Yourpassword_" | ConvertTo-SecureString -AsPlainText -Force
+$cred = New-Object -typename System.Management.Automation.PSCredential($username, $password)
+
+Try {
+Add-Computer -DomainName `YOUR_DOMAIN` -OUPath "OU=Computers,OU=`YOUR_OU`,DC=`YOUR_DOMAIN`,DC=`local`" -Options JoinWithNewName,AccountCreate -Credential $cred -Force -Restart -erroraction 'stop'
+}
+Catch{
+echo $_.Exception | Out-File c:\temp\error-joindomain.txt -Append
+}
