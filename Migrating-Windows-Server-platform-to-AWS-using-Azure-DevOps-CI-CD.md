@@ -27,3 +27,5 @@ We need to add every single server be created during Auto-Scaling to Active Dire
 ## Solution:
 
 To overcome this, we created a PowerShell script and added to USERDATA section in Auto scale launch configuration.
+
+This script will set DNS 
