@@ -36,6 +36,6 @@ Please add the parameters accordingly in the below scripts.
 
 **#Add to AZ deployment grp**
 
-<Copy Paste your Azure DevOps Target Group poweshell script> --unattended --auth PAT --token <Your_PAT_Token>; Remove-Item $agentZip;
+> <Copy Paste your Azure DevOps Target Group poweshell script> --unattended --auth PAT --token <Your_PAT_Token>; Remove-Item $agentZip;
 
 **#Setting DNS IP **
