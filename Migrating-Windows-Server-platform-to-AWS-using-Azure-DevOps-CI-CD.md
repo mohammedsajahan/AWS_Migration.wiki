@@ -38,4 +38,14 @@ Please add the parameters accordingly in the below scripts.
 
 > `<`Copy Paste your Azure DevOps Target Group poweshell script`>` --unattended --auth PAT --token <Your_PAT_Token>; Remove-Item $agentZip;
 
-**#Setting DNS IP **
+**#Setting DNS IP**
+
+$dnsserver = ("172.10.x.x","172.10.x1.x1")
+Get-WmiObject -Class Win32_NetworkAdapterConfiguration -Filter IPEnabled=TRUE | Invoke-WmiMethod -Name SetDNSServerSearchOrder -ArgumentList (,$dnsserver)
+ 
+#Pass Domain Creds
+$username = "admin"
+$password = "_Yourpassword_" | ConvertTo-SecureString -AsPlainText -Force
+$cred = New-Object -typename System.Management.Automation.PSCredential($username, $password)
+
+
