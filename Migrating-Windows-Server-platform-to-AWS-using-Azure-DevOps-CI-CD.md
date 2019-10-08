@@ -26,6 +26,15 @@ We need to add every single server be created during Auto-Scaling to Active Dire
 
 ## Solution:
 
-To overcome this, we created a PowerShell script and added to USERDATA section in Auto scale launch configuration.
+To overcome this, we created a PowerShell script and added to USERDATA section in Auto scale launch configuration. When the auto-scale config deploying a server, it will execute following powershell script while initializing.
 
-This script will set DNS 
+First, it will add the server to AZ Target group, then it will setup the active directory domain IP to DNS and it will execute Azure Deployment by calling Rest API invoke method.
+
+Please add the parameters accordingly in the below scripts.
+
+### Adding Azure DevOps Target:
+
+**#Add to AZ deployment grp**
+<Copy Paste your Azure DevOps Target Group poweshell script> --unattended --auth PAT --token <Your_PAT_Token>; Remove-Item $agentZip;
+
+**#Setting DNS IP **
