@@ -55,12 +55,12 @@ $cred = New-Object -typename System.Management.Automation.PSCredential($username
 Initializing the Release by calling the AZ Rest API using the definition ID. Currently we configured the branch to deploy the API site to IIS website.
 
 
-Start-Sleep 10
+Start-Sleep 30 _//Delaying the release by 30 seconds for the AZ agent setup completion._
  
 $b='{"definitionId": `YOUR_Definition_ID`,"description": "Creating Sample release","artifacts": [{"alias": "`Project_Aliases`","instanceReference": {"id": "`6`","name": null}}],"isDraft": false,"reason": "testing","manualEnvironments": null}'
 $user="`YOUR_USERNAME`"
 $token="`YOUR_TOKEN`"
 $base64AuthInfo = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("${user}:${token}"))
  
-$Uri = "https://vsrm.dev.azure.com/`<ORGANISATION_NAME>/<PROJECT_NAME>`/_apis/release/releases?api-version=5.01"
+$Uri = "https://vsrm.dev.azure.com/<`ORGANISATION_NAME`>/<`PROJECT_NAME`>/_apis/release/releases?api-version=5.01"
 $buildresponse = Invoke-RestMethod -Method Post -UseDefaultCredentials -ContentType application/json -Uri $Uri -Body $b -Headers @{Authorization=("Basic {0}" -f $base64AuthInfo)}
