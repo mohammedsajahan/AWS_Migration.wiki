@@ -32,7 +32,7 @@ First, it will add the server to AZ Target group, then it will setup the active 
 
 Please add the parameters accordingly in the below scripts.
 
-### Adding Azure DevOps Target:
+### Powershell Scripts:
 
 **#Add to AZ deployment grp**
 
@@ -48,4 +48,17 @@ $username = "admin"
 $password = "_Yourpassword_" | ConvertTo-SecureString -AsPlainText -Force
 $cred = New-Object -typename System.Management.Automation.PSCredential($username, $password)
 
+**#Azure DevOps REST API - Release Deployment:**
 
+Initializing the Release by calling the AZ Rest API using the definition ID. Currently we configured the branch to deploy the API site to IIS website.
+
+
+Start-Sleep 10
+ 
+$b='{"definitionId": `YOUR_Definition_ID`,"description": "Creating Sample release","artifacts": [{"alias": "Project_Aliases","instanceReference": {"id": "6","name": null}}],"isDraft": false,"reason": "testing","manualEnvironments": null}'
+$user="YOUR_USERNAME"
+$token="YOUR_TOKEN"
+$base64AuthInfo = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("${user}:${token}"))
+ 
+$Uri = "https://vsrm.dev.azure.com/<ORGANISATION_NAME>/<PROJECT_NAME>/_apis/release/releases?api-version=5.01"
+$buildresponse = Invoke-RestMethod -Method Post -UseDefaultCredentials -ContentType application/json -Uri $Uri -Body $b -Headers @{Authorization=("Basic {0}" -f $base64AuthInfo)}
