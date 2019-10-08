@@ -1,0 +1,1 @@
+For this migration process, I planned to keep 2 AD servers, 2 Front End & 2 Backend servers.
